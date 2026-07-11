@@ -68,6 +68,18 @@ async function startBot() {
     printQRInTerminal: false,
   });
 
+  if (!sock.authState.creds.registered) {
+    const phoneNumber = process.env.PHONE_NUMBER;
+    setTimeout(async () => {
+      try {
+        const code = await sock.requestPairingCode(phoneNumber);
+        console.log('VOTRE CODE DE JUMELAGE:', code);
+      } catch (err) {
+        console.log('Erreur code de jumelage:', err);
+      }
+    }, 3000);
+  }
+
   sock.ev.on('connection.update', (update) => {
     const { connection, lastDisconnect, qr } = update;
 
